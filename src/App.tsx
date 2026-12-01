@@ -264,22 +264,27 @@ const DATA = {
     },
     {
       id: "cartier-rogue",
-      title: "Cartier Rogue  Gen-Z Sub-Brand World",
-      role: "Brand Strategist",
+      title: "Concours de Formes: Cartier \u00D7 Mercedes-Maybach",
+      role: "Concept Lead",
       year: "2025",
       city: "NYC",
-      tags: ["Luxury", "Activation", "Narrative"],
+      tags: ["Luxury", "Collaboration", "Activation", "Film"],
       blurb:
-        "Repositioning Cartier via 'Atlas Compass' & 'Meridian Ring'; Maybach-truck activations with NFC treasure hunts.",
+        "A co-created Cartier \u00D7 Mercedes-Maybach collaboration, launched through a filmed convoy, a five-room exhibit and an invite-only salon. Made for each other since 1909.",
       impact:
-        "High-emotion pop-ups and livestream loops; scarcity + belonging triggers tuned for modern luxury.",
-      actions: [{ label: "Storyboard", href: "#cartier-rogue" }],
+        "Full interactive case study: heritage drawn to scale, a dash cradle you can drag to the wrist, a dial that turns a speedometer into a watch, and a sourced business case.",
+      actions: [
+        { label: "Open the case study", href: "#/concours-de-formes" },
+        { label: "Deck PDF", href: "concours/Concours_de_Formes_deck.pdf" },
+      ],
       media: [
         { thumb: "https://img.youtube.com/vi/6uw1hpW63Cg/hqdefault.jpg", href: "https://youtu.be/6uw1hpW63Cg" },
         { thumb: "https://img.youtube.com/vi/IQGZCsvl9MM/hqdefault.jpg", href: "https://youtu.be/IQGZCsvl9MM" },
       ],
       details: [
-        "Mobile gallery concept (now Maybach); dual-tone fleet; 'Praise the Lord' ad storyboard prompt system.",
+        "Parsons, Digital Studio and Branding (Prof. Hitha Prabhakar), 16 February 2025; rebuilt as a portfolio case study in 2026.",
+        "Hero object: a one-off Maybach SL 680 with a Cartier Roadster set into its dashboard; an edition of 25 cars, each with its paired watch.",
+        "Grew out of the Cartier Rogue concept: the travelling Maybach convoy and the film were kept; the collaboration became the point.",
       ],
       category: "Luxury",
     },
@@ -803,7 +808,7 @@ export default function Portfolio() {
                     Case details <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
                   {p.actions?.map((a) => (
-                    <a key={a.label} href={a.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm text-zinc-300/80 hover:text-white">
+                    <a key={a.label} href={a.href} {...(a.href.startsWith("#/") ? {} : { target: "_blank", rel: "noreferrer" })} className="inline-flex items-center gap-1 text-sm text-zinc-300/80 hover:text-white">
                       {a.label} <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   ))}
@@ -855,7 +860,7 @@ export default function Portfolio() {
             <h3 className="text-lg font-semibold mb-2">About</h3>
             <p className="text-zinc-300 leading-relaxed">
               I combine luxury storytelling with technical depth to deliver experiences that feel inevitable: clear,
-              data-literate, and emotionally resonant. My work toggles between brand worlds (Cartier Rogue, Off-White
+              data-literate, and emotionally resonant. My work toggles between brand worlds (Concours de Formes for Cartier × Maybach, Off-White
               HUMAN), city-scale frameworks (Milan GaLL), and operational systems (Trend Spike Radar, WIP robot)  all
               with the same goal: make fashion smarter and kinder.
             </p>
@@ -928,7 +933,7 @@ export default function Portfolio() {
               {modal.actions?.length ? (
                 <div className="mt-5 flex gap-3">
                   {modal.actions.map((a) => (
-                    <a key={a.label} href={a.href} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-white/15 ${ACCENTS.card}`}>
+                    <a key={a.label} href={a.href} onClick={() => a.href.startsWith("#/") && setModal(null)} {...(a.href.startsWith("#/") ? {} : { target: "_blank", rel: "noreferrer" })} className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-white/15 ${ACCENTS.card}`}>
                       {a.label} <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   ))}
